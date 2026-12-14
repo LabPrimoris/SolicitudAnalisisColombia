@@ -121,16 +121,27 @@
     /* ══════════════════════════════════════
        NUEVO DISEÑO — pestañas y tarjetas
     ══════════════════════════════════════ */
+    .grupos-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4a6741;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
     .analisis-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 0;
+      position: relative;
+      z-index: 1;
     }
     .analisis-tab-btn {
       padding: 8px 20px;
-      border-radius: 8px;
+      border-radius: 8px 8px 0 0;
       border: 1px solid #c8d8c0;
+      border-bottom: none;
       background: #f4f8f2;
       color: #4a6741;
       font-size: 13px;
@@ -140,10 +151,41 @@
     }
     .analisis-tab-btn:hover { background: #e4f0de; }
     .analisis-tab-btn.active {
-      background: #3B6D11;
-      color: #fff;
-      border-color: #3B6D11;
+      background: #fbfdfa;
+      color: #27500A;
+      border-color: #a8c99e;
+      font-weight: 700;
+      box-shadow: 0 -2px 6px rgba(59,109,17,0.08);
     }
+    .tab-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-left: 3px;
+    }
+
+    /* ── Caja que agrupa visualmente: las pestañas "abren" esta caja con los análisis del grupo elegido ── */
+    .grupo-contenedor {
+      border: 1px solid #a8c99e;
+      border-radius: 0 10px 10px 10px;
+      background: #fbfdfa;
+      padding: 16px;
+      margin-top: -1px;
+      position: relative;
+    }
+    .grupo-actual {
+      font-size: 12.5px;
+      color: #4a6741;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #d9e6d3;
+    }
+    .grupo-actual strong { color: #27500A; }
+    .grupo-actual-count {
+      color: #888;
+      margin-left: 4px;
+    }
+    .grupo-contenedor.buscando { border-radius: 10px; }
 
     .analisis-panel { display: none; }
     .analisis-panel.active {
@@ -196,6 +238,123 @@
       color: #666;
       line-height: 1.45;
     }
+
+    /* ── Insignia "Más solicitado" sobre las tarjetas destacadas ── */
+    .badge-popular {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      background: #E8A033;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      white-space: nowrap;
+    }
+
+    /* ── Pestaña "Más solicitados": misma mecánica de categoría, color dorado distintivo ── */
+    .analisis-tab-btn.tab-destacados {
+      background: #fff3dc;
+      border-color: #f0d8a0;
+      color: #8a6416;
+    }
+    .analisis-tab-btn.tab-destacados:hover { background: #ffe9bf; }
+    .analisis-tab-btn.tab-destacados.active {
+      background: #E8A033;
+      color: #fff;
+      border-color: #E8A033;
+      box-shadow: 0 -2px 6px rgba(232,160,51,0.25);
+    }
+    .grupo-contenedor.dorado { border-color: #f0d8a0; }
+    .analisis-card.destacado-atajo { border-color: #f0d8a0; }
+    .analisis-card.destacado-atajo:hover { border-color: #e0b35a; background: #fffaf0; }
+    .analisis-card.destacado-atajo.selected {
+      border: 2px solid #c9861a;
+      background: #fff1d6;
+    }
+    .analisis-card.destacado-atajo.selected .ac-code { color: #8a5a10; }
+    .analisis-card.destacado-atajo.selected .ac-check { background: #c9861a; }
+
+    /* ── Buscador inteligente de análisis ── */
+    .buscador-analisis-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .buscador-icono {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .buscador-analisis-input {
+      width: 100%;
+      padding: 12px 38px 12px 38px;
+      border-radius: 10px;
+      border: 1.5px solid #c8d8c0;
+      font-size: 14px;
+      color: #333;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      box-sizing: border-box;
+    }
+    .buscador-analisis-input:focus {
+      outline: none;
+      border-color: #3B6D11;
+      box-shadow: 0 0 0 3px rgba(59,109,17,0.12);
+    }
+    .buscador-analisis-limpiar {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e4ede0;
+      color: #4a6741;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .buscador-analisis-limpiar:hover { background: #d0dec8; }
+    .buscador-sin-resultados {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      padding: 18px 0;
+      margin-bottom: 10px;
+    }
+    .panel-cat-label {
+      display: none;
+      grid-column: 1 / -1;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3B6D11;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 6px 0 -2px;
+      padding-top: 10px;
+      border-top: 1px dashed #d9e6d3;
+    }
+    .analisis-panel.search-modo .panel-cat-label:first-child,
+    .analisis-panel.search-modo .panel-cat-label.sin-borde {
+      border-top: none;
+      padding-top: 0;
+    }
+    .analisis-panel.search-modo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .analisis-panel.search-modo.sin-coincidencias { display: none; }
+    .analisis-panel.search-modo .panel-cat-label { display: block; }
+    .analisis-card.oculto-busqueda { display: none; }
 
     .analisis-resumen {
       margin-top: 18px;
@@ -579,69 +738,81 @@
           <!-- ══ ANÁLISIS A SOLICITAR — NUEVO DISEÑO ══ -->
           <div class="seccion-hover">
             <h4>Análisis a solicitar 🔬</h4>
-            <p style="font-size:0.85em; color:#666; margin-bottom:18px;">
-              Selecciona una pestaña y haz clic en los análisis que necesitas. Puedes elegir varios de diferentes categorías.
-            </p>
+            
 
-            <!-- Pestañas -->
-            <div class="analisis-tabs">
-              <button type="button" class="analisis-tab-btn active" onclick="switchAnalisisTab('multi', this)">Multiresiduos</button>
-              <button type="button" class="analisis-tab-btn" onclick="switchAnalisisTab('micotox', this)">Micotoxinas</button>
-              <button type="button" class="analisis-tab-btn" onclick="switchAnalisisTab('metales', this)">Metales pesados</button>
-              <button type="button" class="analisis-tab-btn" onclick="switchAnalisisTab('otros', this)">Otros análisis</button>
+            <!-- Buscador inteligente — filtra en todas las categorías a la vez -->
+            <div class="buscador-analisis-wrap">
+              <span class="buscador-icono">🔍</span>
+              <input type="text" id="buscador-analisis" class="buscador-analisis-input"
+                     placeholder="Buscar análisis por nombre o código (ej: plomo, gluten, aflatoxinas, CS2)..."
+                     oninput="filtrarAnalisis(this.value)" autocomplete="off">
+              <button type="button" class="buscador-analisis-limpiar" id="buscador-analisis-limpiar"
+                      onclick="document.getElementById('buscador-analisis').value=''; filtrarAnalisis('');" style="display:none;">✕</button>
+            </div>
+            <div class="buscador-sin-resultados" id="buscador-sin-resultados" style="display:none;">
+              No se encontraron análisis que coincidan con tu búsqueda.
             </div>
 
-            <!-- Panel: Multiresiduos -->
-            <div id="panel-multi" class="analisis-panel active">
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(GMS + LMS) Barrido multiresiduos completo 645 moléculas - Cromatografía líquida y gaseosa')">
+            <p style="font-size:0.85em; color:#666; margin-bottom:18px;">
+              Haz clic en una categoría para ver sus análisis, y marca los que necesites — puedes combinar análisis de varias categorías a la vez.
+            </p>
+
+            <!-- Pestañas: 6 categorías que agrupan TODOS los análisis -->
+            <div class="analisis-tabs">
+              <button type="button" class="analisis-tab-btn tab-destacados active" data-grupo="⭐ Más solicitados" data-panel="panel-destacados" onclick="switchAnalisisTab('destacados', this)">⭐ Más solicitados</button>
+              <button type="button" class="analisis-tab-btn" data-grupo="Multiresiduos" data-panel="panel-multi" onclick="switchAnalisisTab('multi', this)">Multiresiduos</button>
+              <button type="button" class="analisis-tab-btn" data-grupo="Micotoxinas" data-panel="panel-micotox" onclick="switchAnalisisTab('micotox', this)">Micotoxinas</button>
+              <button type="button" class="analisis-tab-btn" data-grupo="Metales pesados" data-panel="panel-metales" onclick="switchAnalisisTab('metales', this)">Metales pesados</button>
+              <button type="button" class="analisis-tab-btn" data-grupo="Otros análisis" data-panel="panel-otros" onclick="switchAnalisisTab('otros', this)">Otros análisis</button>
+              <button type="button" class="analisis-tab-btn" data-grupo="Alergenos" data-panel="panel-alergenos" onclick="switchAnalisisTab('alergenos', this)">Alergenos</button>
+            </div>
+
+            <div class="grupo-contenedor dorado">
+
+              <!-- Panel: Más solicitados -->
+              <div id="panel-destacados" class="analisis-panel active">
+                <div class="panel-cat-label">⭐ Más solicitados</div>
+                <div class="analisis-card destacado-atajo" id="atajo-gmslms" onclick="toggleAtajo('card-gmslms')">
+                  <div class="ac-check">✓</div>
+                  <div class="ac-code">GMS + LMS</div>
+                  <div class="ac-desc">Barrido completo 645 pesticidas — cromatografía líquida y gaseosa</div>
+                </div>
+                <div class="analisis-card destacado-atajo" id="atajo-cs2" onclick="toggleAtajo('card-cs2')"><div class="ac-check">✓</div><div class="ac-code">CS2</div><div class="ac-desc">Ditiocarbamatos — LC: 0.05 mg/kg</div></div>
+              </div>
+
+              <!-- Panel: Multiresiduos -->
+              <div id="panel-multi" class="analisis-panel">
+              <div class="panel-cat-label">Multiresiduos</div>
+              <div class="analisis-card" id="card-gmslms" data-atajo="atajo-gmslms" onclick="toggleAnalisis(this,'(GMS + LMS) Barrido multiresiduos completo 645 moléculas - Cromatografía líquida y gaseosa')">
+                <div class="badge-popular">⭐ Más solicitado</div>
                 <div class="ac-check">✓</div>
                 <div class="ac-code">GMS + LMS</div>
-                <div class="ac-desc">Barrido completo 645 moléculas — cromatografía líquida y gaseosa</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(LMS) Barrido de solo cromatografía Líquida 429 moléculas')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">LMS</div>
-                <div class="ac-desc">Solo cromatografía líquida — 429 moléculas</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(GMS) Barrido de solo cromatografía Gaseosa 216 moléculas')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">GMS</div>
-                <div class="ac-desc">Solo cromatografía gaseosa — 216 moléculas</div>
+                <div class="ac-desc">Barrido completo 645 pesticidas — cromatografía líquida y gaseosa</div>
               </div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(GMSL + LMSL) LOW: Barrido 645 moléculas con límites más bajos (recomendado para orgánicos)')">
                 <div class="ac-check">✓</div>
                 <div class="ac-code">GMSL + LMSL</div>
-                <div class="ac-desc">LOW — 645 moléculas, límites más bajos. Recomendado para orgánicos (precio diferente)</div>
+                <div class="ac-desc">LOW — 645 pesticidas, límites más bajos. Recomendado para orgánicos (precio diferente)</div>
               </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(GMSO + LMSO) Pesticidas para productos oleaginosos: Barrido 645 moléculas')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">GMSO + LMSO</div>
-                <div class="ac-desc">Para productos oleaginosos — 645 moléculas (precio diferente)</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(GCCAN) Multiresiduo gaseoso de plaguicidas en productos de Cannabis')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">GCCAN</div>
-                <div class="ac-desc">Multiresiduo gaseoso — plaguicidas en Cannabis</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(LCCAN) Multiresiduo líquido de plaguicidas en productos de Cannabis')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">LCCAN</div>
-                <div class="ac-desc">Multiresiduo líquido — plaguicidas en Cannabis</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(NEG) Método multiresiduo por LC-MSMS en modo negativo')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">NEG</div>
-                <div class="ac-desc">Multiresiduo LC-MSMS modo negativo</div>
-              </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(LHR) Residuos de plaguicidas no aprobados en la UE en productos vegetales')">
-                <div class="ac-check">✓</div>
-                <div class="ac-code">LHR</div>
-                <div class="ac-desc">Plaguicidas no aprobados en la UE — productos vegetales</div>
-              </div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(GMSO + LMSO) Pesticidas para productos oleaginosos: Barrido 645 moléculas')"><div class="ac-check">✓</div><div class="ac-code">GMSO + LMSO (Aceites)</div><div class="ac-desc">Para productos oleaginosos — 645 moléculas (precio diferente)</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(GCCAN + LCCAN) Multiresiduo gaseoso de plaguicidas en productos de Cannabis')"><div class="ac-check">✓</div><div class="ac-code">GCCAN + LCCAN (Cannabis)</div><div class="ac-desc">Multiresiduo — plaguicidas en Cannabis</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(HYDR) 2,4D + metabolitos (paquete ampliado de herbicidas)')"><div class="ac-check">✓</div><div class="ac-code">HYDR</div><div class="ac-desc">2,4D + metabolitos (herbicidas ampliado)</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(NEG) Método multiresiduo por LC-MSMS en modo negativo')"><div class="ac-check">✓</div><div class="ac-code">NEG</div><div class="ac-desc">Multiresiduo LC-MSMS modo negativo</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(LHR) Residuos de plaguicidas no aprobados en la UE en productos vegetales')"><div class="ac-check">✓</div><div class="ac-code">LHR</div><div class="ac-desc">Plaguicidas no aprobados en la UE — productos vegetales</div></div>
+              <div class="analisis-card" id="card-cs2" data-atajo="atajo-cs2" onclick="toggleAnalisis(this,'(CS2) Ditiocarbamatos: Ferbam, Mancozeb, Metiram, Propineb, Thiram, Zineb — LC: 0.05 mg/kg')"><div class="badge-popular">⭐ Más solicitado</div><div class="ac-check">✓</div><div class="ac-code">CS2</div><div class="ac-desc">Ditiocarbamatos — LC: 0.05 mg/kg</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(GGA) Glifosato, AMPA y glufosinato')"><div class="ac-check">✓</div><div class="ac-code">GGA</div><div class="ac-desc">Glifosato, AMPA y glufosinato</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(DTC) Ditiocarbamatos con límites más bajos LC: 0.01 (recomendado para orgánicos)')"><div class="ac-check">✓</div><div class="ac-code">DTC</div><div class="ac-desc">Ditiocarbamatos LOW — LC: 0.01 (orgánicos)</div></div>
             </div>
+            
 
             <!-- Panel: Micotoxinas -->
             <div id="panel-micotox" class="analisis-panel">
+              <div class="panel-cat-label">Micotoxinas</div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(MYC) Micotoxinas general')">
+                <div class="ac-check">✓</div>
+                <div class="ac-code">MYC</div>
+                <div class="ac-desc">Micotoxinas generales: aflatoxinas, deoxinivalenol, zearalenona, ocratoxina, fumonisinas, nivalenol...</div>
+              </div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(AFLA) Aflatoxinas B1, B2, G1, G2 y suma')">
                 <div class="ac-check">✓</div>
                 <div class="ac-code">AFLA</div>
@@ -672,10 +843,10 @@
                 <div class="ac-code">FUM</div>
                 <div class="ac-desc">Fumonisinas</div>
               </div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(MC1) Micotoxinas totales: Aflatoxinas, Deoxynivalenol, Fumonisinas, T2, Ocratoxina...')">
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(MYC2) Beauvericina, citrinina, DAS, DON-3-glucósido, enniatina, enniatina, enniatina...')">
                 <div class="ac-check">✓</div>
-                <div class="ac-code">MC1</div>
-                <div class="ac-desc">Micotoxinas totales — aflatoxinas, DON, fumonisinas, T2, OTA...</div>
+                <div class="ac-code">MYC2</div>
+                <div class="ac-desc">Otras micotoxinas: Beauvericina, citrinina, DAS, DON-3-glucósido, enniatina, enniatina...</div>
               </div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(ZEA) Zearalenone')">
                 <div class="ac-check">✓</div>
@@ -691,66 +862,95 @@
 
             <!-- Panel: Metales -->
             <div id="panel-metales" class="analisis-panel">
+              <div class="panel-cat-label">Metales pesados</div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'Aluminio (Al)')"><div class="ac-check">✓</div><div class="ac-code">Al — Aluminio</div><div class="ac-desc">Aluminio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Antimonio (Sb)')"><div class="ac-check">✓</div><div class="ac-code">Sb — Antimonio</div><div class="ac-desc">Antimonio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Arsénico (As)')"><div class="ac-check">✓</div><div class="ac-code">As — Arsénico</div><div class="ac-desc">Arsénico</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Boro (B)')"><div class="ac-check">✓</div><div class="ac-code">B — Boro</div><div class="ac-desc">Boro</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Cadmio (Cd)')"><div class="ac-check">✓</div><div class="ac-code">Cd — Cadmio</div><div class="ac-desc">Cadmio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Zinc (Zn)')"><div class="ac-check">✓</div><div class="ac-code">Zn — Cinc/Zinc</div><div class="ac-desc">Cinc / Zinc</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Cobre (Cu)')"><div class="ac-check">✓</div><div class="ac-code">Cu — Cobre</div><div class="ac-desc">Cobre</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'Cobre Low (Cu Low)')"><div class="ac-check">✓</div><div class="ac-code">Cu Low — Cobre Low </div><div class="ac-desc">Cobre Low: Límites mas bajos (precio adicional)</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Cromo (Cr)')"><div class="ac-check">✓</div><div class="ac-code">Cr — Cromo</div><div class="ac-desc">Cromo</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Estaño (Sn)')"><div class="ac-check">✓</div><div class="ac-code">Sn — Estaño</div><div class="ac-desc">Estaño</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Hierro (Fe)')"><div class="ac-check">✓</div><div class="ac-code">Fe — Hierro</div><div class="ac-desc">Hierro</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'Hierro Low (Fe Low)')"><div class="ac-check">✓</div><div class="ac-code">Fe Low — Hierro Low</div><div class="ac-desc">Hierro Low: Límites mas bajos (precio adicional)</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Magnesio (Mg)')"><div class="ac-check">✓</div><div class="ac-code">Mg — Magnesio</div><div class="ac-desc">Magnesio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Manganeso (Mn)')"><div class="ac-check">✓</div><div class="ac-code">Mn — Manganeso</div><div class="ac-desc">Manganeso</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Mercurio (Hg)')"><div class="ac-check">✓</div><div class="ac-code">Hg — Mercurio</div><div class="ac-desc">Mercurio</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'Molibdeno (Mo)')"><div class="ac-check">✓</div><div class="ac-code">Mo — Molibdeno</div><div class="ac-desc">Molibdeno</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Plata (Ag)')"><div class="ac-check">✓</div><div class="ac-code">Ag — Plata</div><div class="ac-desc">Plata</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Plomo (Pb)')"><div class="ac-check">✓</div><div class="ac-code">Pb — Plomo</div><div class="ac-desc">Plomo</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Selenio (Se)')"><div class="ac-check">✓</div><div class="ac-code">Se — Selenio</div><div class="ac-desc">Selenio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Sodio (Na)')"><div class="ac-check">✓</div><div class="ac-code">Na — Sodio</div><div class="ac-desc">Sodio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Potasio (K)')"><div class="ac-check">✓</div><div class="ac-code">K — Potasio</div><div class="ac-desc">Potasio</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'Niquel (Ni)')"><div class="ac-check">✓</div><div class="ac-code">Ni — Niquel</div><div class="ac-desc">Niquel</div></div>
+              
+              
             </div>
 
             <!-- Panel: Otros -->
             <div id="panel-otros" class="analisis-panel">
+              <div class="panel-cat-label">Otros análisis</div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(ACR) Acrilamida')"><div class="ac-check">✓</div><div class="ac-code">ACR</div><div class="ac-desc">Acrilamida</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(AMI) Amitraz y metabolitos (Dmf, Dmpf)')"><div class="ac-check">✓</div><div class="ac-code">AMI</div><div class="ac-desc">Amitraz y metabolitos (Dmf, Dmpf)</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(BR) Bromuro')"><div class="ac-check">✓</div><div class="ac-code">BR</div><div class="ac-desc">Bromuro</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(BR) Bromuro inorgánico')"><div class="ac-check">✓</div><div class="ac-code">BR</div><div class="ac-desc">Bromuro inorgánico</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(CYR) Ciromazina')"><div class="ac-check">✓</div><div class="ac-code">CYR</div><div class="ac-desc">Ciromazina</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(CLO) Cloratos')"><div class="ac-check">✓</div><div class="ac-code">CLO</div><div class="ac-desc">Cloratos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(CLORI) Cloruro por análisis potenciométrico')"><div class="ac-check">✓</div><div class="ac-code">CLORI</div><div class="ac-desc">Cloruro (potenciométrico)</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(CLTOT) Cloro Total')" id="card-cloro"><div class="ac-check">✓</div><div class="ac-code">CLTOT</div><div class="ac-desc">Cloro Total</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(CLO + PER) Cloratos + Percloratos')"><div class="ac-check">✓</div><div class="ac-code">CLO + PER</div><div class="ac-desc">Clorato y Perclorato</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(QU1) Clormequat y Mepiquat')"><div class="ac-check">✓</div><div class="ac-code">QU1</div><div class="ac-desc">Clormequat y Mepiquat</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(CS2) Ditiocarbamatos: Ferbam, Mancozeb, Metiram, Propineb, Thiram, Zineb — LC: 0.05 mg/kg')"><div class="ac-check">✓</div><div class="ac-code">CS2</div><div class="ac-desc">Ditiocarbamatos — LC: 0.05 mg/kg</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(DTC) Ditiocarbamatos con límites más bajos LC: 0.01 (recomendado para orgánicos)')"><div class="ac-check">✓</div><div class="ac-code">DTC</div><div class="ac-desc">Ditiocarbamatos LOW — LC: 0.01 (orgánicos)</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(DTCAN) Ditiocarbamatos para productos Cannábicos')"><div class="ac-check">✓</div><div class="ac-code">DTCAN</div><div class="ac-desc">Ditiocarbamatos — Cannabis</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(DIOX + PCBDs) Dioxinas y PCBDs')"><div class="ac-check">✓</div><div class="ac-code">DIOX + PCBDs</div><div class="ac-desc">Dioxinas y PCBDs</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(QU2) Diquat y Paraquat')"><div class="ac-check">✓</div><div class="ac-code">QU2</div><div class="ac-desc">Diquat y Paraquat</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(ETH) Etefon')"><div class="ac-check">✓</div><div class="ac-code">ETH</div><div class="ac-desc">Etefon</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ETHOX) Determinación de óxido de etileno')" id="card-ethox"><div class="ac-check">✓</div><div class="ac-code">ETHOX</div><div class="ac-desc">Óxido de Etileno</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(FAL) Fosetil con ácido fosfónico al LC: 0.05 mg/kg')"><div class="ac-check">✓</div><div class="ac-code">FAL</div><div class="ac-desc">Fosetil + ácido fosfónico — LC: 0.05 mg/kg</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(FLON) Flonicamid y sus metabolitos')"><div class="ac-check">✓</div><div class="ac-code">FLON</div><div class="ac-desc">Flonicamid y sus metabolitos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(FLUO) Fluoruro')"><div class="ac-check">✓</div><div class="ac-code">FLUO</div><div class="ac-desc">Fluoruro</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(SULFLU) Fluoruro de Sulfurilo')"><div class="ac-check">✓</div><div class="ac-code">SULFLU</div><div class="ac-desc">Fluoruro de Sulfurilo</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(FOLP) Folpet')"><div class="ac-check">✓</div><div class="ac-code">FOLP</div><div class="ac-desc">Folpet</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(FAL) Fosetil con ácido fosfónico al LC: 0.05 mg/kg')"><div class="ac-check">✓</div><div class="ac-code">FAL</div><div class="ac-desc">Fosetil + ácido fosfónico — LC: 0.05 mg/kg</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(PAFA) Fosetil-Al, ácido fosfónico y sales LC: 0.01 mg/kg')"><div class="ac-check">✓</div><div class="ac-code">PAFA</div><div class="ac-desc">Fosetil-Al + ácido fosfónico y sales — LC: 0.01 mg/kg</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(PHOS) Fosfina en alimentos, headspace GC-MS')" id="card-phos"><div class="ac-check">✓</div><div class="ac-code">PHOS</div><div class="ac-desc">Fosfina en alimentos (headspace GC-MS)</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(GGA) Glifosato, AMPA y glufosinato')"><div class="ac-check">✓</div><div class="ac-code">GGA</div><div class="ac-desc">Glifosato, AMPA y glufosinato</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(FURA) Furanos')"id="card-fura"><div class="ac-check">✓</div><div class="ac-code">FURA</div><div class="ac-desc">Furanos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(GMOS) Organismos Genéticamente Modificados (presencia/no presencia)')"><div class="ac-check">✓</div><div class="ac-code">GMOS</div><div class="ac-desc">GMO — presencia o no presencia</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(PAH) Hidrocarburos Aromáticos Policíclicos')"><div class="ac-check">✓</div><div class="ac-code">PAH</div><div class="ac-desc">Hidrocarburos aromáticos policíclicos</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(GMS) Barrido de solo cromatografía Gaseosa 216 moléculas')"><div class="ac-check">✓</div><div class="ac-code">GMS</div><div class="ac-desc">Solo cromatografía gaseosa — 216 moléculas</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(LMS) Barrido de solo cromatografía Líquida 429 moléculas')"><div class="ac-check">✓</div><div class="ac-code">LMS</div><div class="ac-desc">Solo cromatografía líquida — 429 moléculas</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(MEL) Melamina')"><div class="ac-check">✓</div><div class="ac-code">MEL</div><div class="ac-desc">Melamina</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(MINO) Hidrocarburos de aceite mineral (MOSH/POSH/MOAH)')" id="card-mino"><div class="ac-check">✓</div><div class="ac-code">MINO</div><div class="ac-desc">Hidrocarburos de aceite mineral (MOSH/POSH/MOAH)</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(NIT) Nitratos')"><div class="ac-check">✓</div><div class="ac-code">NIT</div><div class="ac-desc">Nitratos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(NITRI) Nitritos')"><div class="ac-check">✓</div><div class="ac-code">NITRI</div><div class="ac-desc">Nitritos</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(ETHOX) Determinación de óxido de etileno')" id="card-ethox"><div class="ac-check">✓</div><div class="ac-code">ETHOX</div><div class="ac-desc">Óxido de Etileno</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PAFA) Fosetil-Al, ácido fosfónico y sales LC: 0.01 mg/kg')"><div class="ac-check">✓</div><div class="ac-code">PAFA</div><div class="ac-desc">Fosetil-Al + ácido fosfónico y sales — LC: 0.01 mg/kg</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PAH) Hidrocarburos Aromáticos Policíclicos')"><div class="ac-check">✓</div><div class="ac-code">PAH</div><div class="ac-desc">Hidrocarburos aromáticos policíclicos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(PER) Percloratos')"><div class="ac-check">✓</div><div class="ac-code">PER</div><div class="ac-desc">Percloratos</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PHOS) Fosfina en alimentos, headspace GC-MS')" id="card-phos"><div class="ac-check">✓</div><div class="ac-code">PHOS</div><div class="ac-desc">Fosfina en alimentos (headspace GC-MS)</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(QU1) Clormequat y Mepiquat')"><div class="ac-check">✓</div><div class="ac-code">QU1</div><div class="ac-desc">Clormequat y Mepiquat</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(QU2) Diquat y Paraquat')"><div class="ac-check">✓</div><div class="ac-code">QU2</div><div class="ac-desc">Diquat y Paraquat</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(RAD1) Radionucleidos')"><div class="ac-check">✓</div><div class="ac-code">RAD1</div><div class="ac-desc">Radionucleidos</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(S421) S421')"><div class="ac-check">✓</div><div class="ac-code">S421</div><div class="ac-desc">S421</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(SULFA) Sulfato, método individual específico')"><div class="ac-check">✓</div><div class="ac-code">SULFA</div><div class="ac-desc">Sulfato</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(SULFI) Sulfito')" id="card-sulfi"><div class="ac-check">✓</div><div class="ac-code">SULFI</div><div class="ac-desc">Sulfito</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(SULFLU) Fluoruro de Sulfurilo')"id="card-sulflu"><div class="ac-check">✓</div><div class="ac-code">SULFLU</div><div class="ac-desc">Fluoruro de Sulfurilo</div></div>
               <div class="analisis-card" onclick="toggleAnalisis(this,'(VINAC) Cloruro de Vinilo y Acrilonitrilo')" id="card-vinac"><div class="ac-check">✓</div><div class="ac-code">VINAC</div><div class="ac-desc">Cloruro de Vinilo y Acrilonitrilo</div></div>
-              <div class="analisis-card" onclick="toggleAnalisis(this,'(HYDR) 2,4D + metabolitos (paquete ampliado de herbicidas)')"><div class="ac-check">✓</div><div class="ac-code">HYDR</div><div class="ac-desc">2,4D + metabolitos (herbicidas ampliado)</div></div>
             </div>
+
+            <!-- Panel: Alergenos -->
+            <div id="panel-alergenos" class="analisis-panel">
+              <div class="panel-cat-label">Alergenos</div>
+               <!--<div class="analisis-card" onclick="toggleAnalisis(this,'(ELGLR5) Alergenos: gluten')"><div class="ac-check">✓</div><div class="ac-code">ELGLR5</div><div class="ac-desc">Alergenos: Análisis de gluten</div></div>-->
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELGLU) Alergenos: gluten')"><div class="ac-check">✓</div><div class="ac-code">ELGLU</div><div class="ac-desc">Alergeno: gluten</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELCRU) Alergenos: crustáceos')"><div class="ac-check">✓</div><div class="ac-code">ELCRU</div><div class="ac-desc">Alergeno: crustáceos</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELEGG) Alergenos: huevo')"><div class="ac-check">✓</div><div class="ac-code">ELEGG</div><div class="ac-desc">Alergeno: huevo</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELPEA) Alergenos: mani')"><div class="ac-check">✓</div><div class="ac-code">ELPEA</div><div class="ac-desc">Alergeno: mani</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELSOY) Alergenos: soya')"><div class="ac-check">✓</div><div class="ac-code">ELSOY</div><div class="ac-desc">Alergeno: soya</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELMILK) Alergenos: leche')"><div class="ac-check">✓</div><div class="ac-code">ELMILK</div><div class="ac-desc">Alergeno: leche</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELCAS) Alergenos: caseína')"><div class="ac-check">✓</div><div class="ac-code">ELCAS</div><div class="ac-desc">Alergeno: caseína</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELBLAC) Alergenos: beta-lactoglobulina')"><div class="ac-check">✓</div><div class="ac-code">ELBLAC</div><div class="ac-desc">Alergeno: beta-lactoglobulina</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELALM) Alergenos: almendra')"><div class="ac-check">✓</div><div class="ac-code">ELALM</div><div class="ac-desc">Alergeno: almendra</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELHAZ) Alergenos: avellana')"><div class="ac-check">✓</div><div class="ac-code">ELHAZ</div><div class="ac-desc">Alergeno: avellana</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELSES) Alergenos: sésamo')"><div class="ac-check">✓</div><div class="ac-code">ELSES</div><div class="ac-desc">Alergeno: sésamo</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(ELLUP) Alergenos: lupino')"><div class="ac-check">✓</div><div class="ac-code">ELLUP</div><div class="ac-desc">Alergeno: lupino</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PCHAZ) Alergenos: avellana')"><div class="ac-check">✓</div><div class="ac-code">PCHAZ</div><div class="ac-desc">Alergeno: avellana</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PCWAL) Alergenos: nuez del nogal')"><div class="ac-check">✓</div><div class="ac-code">PCWAL</div><div class="ac-desc">Alergeno: nuez del nogal</div></div>
+              <div class="analisis-card" onclick="toggleAnalisis(this,'(PCCEL) Alergenos: apio')"><div class="ac-check">✓</div><div class="ac-code">PCCEL</div><div class="ac-desc">Alergeno: apio</div></div>
+              </div>
+            </div><!-- fin grupo-contenedor -->
 
             <!-- Resumen selección -->
             <div class="analisis-resumen" id="analisis-resumen">
@@ -972,7 +1172,8 @@
       /* Análisis */
       const analisisEl = document.getElementById('rm-analisis');
       analisisEl.innerHTML = '';
-      const seleccionadas = Array.from(document.querySelectorAll('.analisis-card.selected'));
+      // Se excluyen los accesos rápidos de "⭐ Más solicitados" (duplican la tarjeta real de su categoría)
+      const seleccionadas = Array.from(document.querySelectorAll('.analisis-card.selected:not(.destacado-atajo)'));
       if (seleccionadas.length) {
         seleccionadas.forEach(card => {
           const pill = document.createElement('span');
