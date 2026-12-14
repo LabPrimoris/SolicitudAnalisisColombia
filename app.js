@@ -1,4 +1,3 @@
- // ── Set global de análisis seleccionados (lo usan las tarjetas del index.html) ──
 const analisisSeleccionados = new Set();
 
 // Códigos que SÍ permiten servicio urgente / extra urgente
@@ -7,10 +6,9 @@ const CODIGOS_URGENTE_PERMITIDOS = new Set([
 ]);
 
 function actualizarDisponibilidadUrgente() {
-    // Hay análisis seleccionado que NO está en la lista permitida?
     const hayNoPermitido = [...analisisSeleccionados].some(val => {
         const match = val.match(/^\(([^)]+)\)/);
-        if (!match) return true; // sin código entre paréntesis → no permitido
+        if (!match) return true; 
         return !CODIGOS_URGENTE_PERMITIDOS.has(match[1].trim());
     });
 
@@ -46,9 +44,20 @@ function toggleAnalisis(card, value) {
         card.classList.add('selected');
         analisisSeleccionados.add(value);
     }
+    // Si esta tarjeta tiene un acceso rápido asociado (sección "Más solicitados"), lo mantiene sincronizado
+    if (card.dataset.atajo) {
+        const atajo = document.getElementById(card.dataset.atajo);
+        if (atajo) atajo.classList.toggle('selected', card.classList.contains('selected'));
+    }
     actualizarResumen();
     verificarAlertaEspecial(card);
     actualizarDisponibilidadUrgente();
+}
+
+// Acceso rápido de la sección "Más solicitados": delega el clic en la tarjeta original
+function toggleAtajo(cardId) {
+    const card = document.getElementById(cardId);
+    if (card) card.click();
 }
 
 function actualizarResumen() {
@@ -69,11 +78,13 @@ function actualizarResumen() {
 // ── Alertas especiales por tarjeta ──
 const alertasEspeciales = {
     'card-mino':  '⚠️ Para este análisis la muestra debe enviarse en <b>frasco de vidrio</b> y con <b>aluminio en la tapa</b> para evitar contacto con materiales plásticos.',
-    'card-ethox': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>.',
-    'card-phos':  '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>.',
-    'card-sulfi': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>.',
-    'card-vinac': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>.',
-    'card-cloro': '⚠️ Para este método es necesario enviar la <b>muestra de forma independiente</b>.'
+    'card-ethox': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-phos':  '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-fura':  '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-sulfi': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-sulflu': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-vinac': '⚠️ Esta muestra debe enviarse en un <b>empaque herméticamente sellado</b>, independiente de otros análisis.',
+    'card-cloro': '⚠️ Para este método es necesario enviar la <b>muestra de forma independiente</b>, en un <b>empaque herméticamente sellado</b>.'
     
 };
 
@@ -119,6 +130,139 @@ function switchAnalisisTab(name, btn) {
     document.querySelectorAll('.analisis-tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('panel-' + name).classList.add('active');
     btn.classList.add('active');
+    const contenedor = document.querySelector('.grupo-contenedor');
+    if (contenedor) contenedor.classList.toggle('dorado', btn.classList.contains('tab-destacados'));
+    actualizarGrupoActual(btn);
+}
+
+// Refleja en la caja de análisis a qué grupo pertenece lo que se está mostrando (refuerza que las
+// pestañas son categorías que agrupan los análisis, no botones sueltos)
+function actualizarGrupoActual(btn) {
+    const nombre = document.getElementById('grupo-actual-nombre');
+    const conteo = document.getElementById('grupo-actual-count');
+    if (nombre) nombre.textContent = btn.dataset.grupo || btn.textContent.trim();
+    if (conteo) {
+        const panel = document.getElementById(btn.dataset.panel);
+        const cantidad = panel ? panel.querySelectorAll(':scope > .analisis-card').length : 0;
+        conteo.textContent = `— ${cantidad} análisis disponible${cantidad === 1 ? '' : 's'}`;
+    }
+}
+
+// Añade el conteo de análisis a cada pestaña (ej. "Metales pesados (21)") e inicializa el grupo actual
+function inicializarGruposAnalisis() {
+    document.querySelectorAll('.analisis-tab-btn').forEach(btn => {
+        const panel = document.getElementById(btn.dataset.panel);
+        if (!panel) return;
+        const cantidad = panel.querySelectorAll(':scope > .analisis-card').length;
+        btn.innerHTML = `${btn.dataset.grupo} <span class="tab-count">(${cantidad})</span>`;
+    });
+    const activa = document.querySelector('.analisis-tab-btn.active');
+    if (activa) actualizarGrupoActual(activa);
+}
+
+// ── Buscador inteligente de análisis (busca en todas las categorías a la vez) ──
+function quitarAcentos(texto) {
+    return texto.normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+// Distancia de Levenshtein: nº mínimo de ediciones (insertar/borrar/sustituir) para igualar dos palabras
+function distanciaLevenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const fila = new Array(n + 1);
+    for (let j = 0; j <= n; j++) fila[j] = j;
+    for (let i = 1; i <= m; i++) {
+        let anterior = fila[0];
+        fila[0] = i;
+        for (let j = 1; j <= n; j++) {
+            const temp = fila[j];
+            const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+            fila[j] = Math.min(fila[j] + 1, fila[j - 1] + 1, anterior + costo);
+            anterior = temp;
+        }
+    }
+    return fila[n];
+}
+
+// Tolerancia de edición según la longitud de la palabra (evita falsos positivos en palabras cortas)
+function toleranciaPorLongitud(len) {
+    if (len <= 4) return 0;
+    if (len <= 7) return 1;
+    return 2;
+}
+
+// Coincide por subcadena exacta, o de forma difusa palabra por palabra (tolera variantes como
+// "dithiocarbamatos" ≈ "ditiocarbamatos" o pequeños errores de tecleo)
+function coincideAproximado(textoCard, terminoBusqueda) {
+    if (textoCard.includes(terminoBusqueda)) return true;
+
+    const palabrasBusqueda = terminoBusqueda.split(/\s+/).filter(p => p.length >= 4);
+    if (palabrasBusqueda.length === 0) return false;
+    const palabrasCard = textoCard.split(/[^a-z0-9]+/).filter(Boolean);
+
+    return palabrasBusqueda.every(pb => palabrasCard.some(pc => {
+        if (pc.includes(pb) || pb.includes(pc)) return true;
+        const tolerancia = toleranciaPorLongitud(Math.max(pb.length, pc.length));
+        if (Math.abs(pc.length - pb.length) > tolerancia) return false;
+        return distanciaLevenshtein(pb, pc) <= tolerancia;
+    }));
+}
+
+function filtrarAnalisis(valor) {
+    const termino = quitarAcentos(valor.trim().toLowerCase());
+    const tabs = document.querySelector('.analisis-tabs');
+    const destacados = document.querySelector('.destacados-box');
+    const grupoContenedor = document.querySelector('.grupo-contenedor');
+    const grupoActual = document.getElementById('grupo-actual');
+    const limpiarBtn = document.getElementById('buscador-analisis-limpiar');
+    const sinResultados = document.getElementById('buscador-sin-resultados');
+    const paneles = document.querySelectorAll('.analisis-panel');
+
+    if (limpiarBtn) limpiarBtn.style.display = termino ? 'inline-block' : 'none';
+
+    if (!termino) {
+        // Salir del modo búsqueda: deja todo como estaba (pestañas normales)
+        paneles.forEach(p => {
+            p.classList.remove('search-modo', 'sin-coincidencias');
+            p.querySelectorAll('.analisis-card').forEach(c => c.classList.remove('oculto-busqueda'));
+        });
+        if (tabs) tabs.style.display = '';
+        if (destacados) destacados.style.display = '';
+        if (grupoContenedor) grupoContenedor.classList.remove('buscando');
+        if (grupoActual) grupoActual.style.display = '';
+        if (sinResultados) sinResultados.style.display = 'none';
+        return;
+    }
+
+    if (tabs) tabs.style.display = 'none';
+    if (destacados) destacados.style.display = 'none';
+    if (grupoContenedor) grupoContenedor.classList.add('buscando');
+    if (grupoActual) grupoActual.style.display = 'none';
+
+    let totalCoincidencias = 0;
+
+    paneles.forEach(panel => {
+        panel.classList.add('search-modo');
+        let coincidenciasPanel = 0;
+        panel.querySelectorAll(':scope > .analisis-card').forEach(card => {
+            // Ya aparece en "⭐ Más solicitados": no repetir esta tarjeta en su categoría original durante la búsqueda
+            if (panel.id !== 'panel-destacados' && card.dataset.atajo) {
+                card.classList.add('oculto-busqueda');
+                return;
+            }
+            const codigo = card.querySelector('.ac-code') ? card.querySelector('.ac-code').textContent : '';
+            const desc = card.querySelector('.ac-desc') ? card.querySelector('.ac-desc').textContent : '';
+            const texto = quitarAcentos((codigo + ' ' + desc).toLowerCase());
+            const coincide = coincideAproximado(texto, termino);
+            card.classList.toggle('oculto-busqueda', !coincide);
+            if (coincide) coincidenciasPanel++;
+        });
+        panel.classList.toggle('sin-coincidencias', coincidenciasPanel === 0);
+        totalCoincidencias += coincidenciasPanel;
+    });
+
+    if (sinResultados) sinResultados.style.display = totalCoincidencias === 0 ? 'block' : 'none';
 }
 
 // ── Carga imagen para PDF ──
@@ -136,6 +280,8 @@ async function loadImage(url) {
 
 // ── Evento submit del formulario ──
 window.addEventListener('load', () => {
+
+    inicializarGruposAnalisis();
 
     const form = document.querySelector('#form');
     form.addEventListener('submit', (e) => {
@@ -193,7 +339,7 @@ window.addEventListener('load', () => {
         // Disparar descarga del PDF automáticamente
         document.getElementById("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
 
-        const destinatarios = "registro@primoris-lab.co;servicioalcliente@primoris-lab.co";
+        const destinatarios = "registro@primoris-lab.ec;luz.romero@primoris-lab.ec;christian.velasco@primoris-lab.ec";
         const asunto = `Solicitud de servicio / Demanda de análisis ${nombre}`;
         const cuerpo =
             `Cordial saludo, Adjunto solicitud de servicio para ${nombre}.\n\n` +
